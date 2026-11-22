@@ -19,6 +19,130 @@ const nk = (name: string) => path.join(NAGY_KONYVEK, name);
 
 export const SCIENCE_BOOKS: CatalogueEntry[] = [
   {
+    slug: "kontextusmernokseg-nagykonyve",
+    // The builder's own output, so rebuilding the book is all it takes for
+    // the next publish to carry the change.
+    file: nk("kontextus_nagykonyve/A kontextusmernokseg nagykonyve.pdf"),
+    downloadName: "A-kontextusmernokseg-nagykonyve.pdf",
+    pages: 233,
+    priceHuf: 4990,
+    author: AUTHOR,
+    series: "Tudományos nagykönyvek",
+    category: "SCIENCE",
+    featured: true,
+    accent: "gold",
+    mark: "lotus",
+
+    titleHu: "A Kontextusmérnökség Nagykönyve",
+    titleEn: "The Great Book of Context Engineering",
+    subtitleHu: "Az ablak anatómiájától a gyorsítótárig: amit a nagyobb ablak nem javít meg",
+    subtitleEn: "From the anatomy of the window to the cache: what a bigger window does not fix",
+    coverTitle: "A Kontextusmérnökség",
+    coverSubtitle: "Ablak, gyorsítótár, memória, ágensciklus",
+
+    blurbHu:
+      "Mi a kontextus, és mi nem. Az ablak anatómiája, a tokonómia, a romlás négy formája, a kontextus mint költségvetés. Rendszerprompt, utasítás, példák, eszközleírás, visszakeresés, séma. A prompt-gyorsítótár: prefix-szabály, csendes rontók, töréspontok, invalidálási hierarchia, gazdaságtan. Memória: előzmény, context editing, compaction, tartós memória, ellenőrzőpont. Az ágensciklus, az eszközkimenet mint szennyezés, alágensek, gondolkodás. Mérés, hibakeresés, kiértékelés. Mérgezett kontextus, adatszivárgás, költségrobbanás. Harminckilenc fejezet, három végigtervezett rendszerrel.",
+    blurbEn:
+      "What context is and what it is not. The anatomy of the window, token economics, the four forms of decay, context as a budget. System prompt, instructions, examples, tool descriptions, retrieval, schemas. The prompt cache: the prefix rule, silent spoilers, breakpoints, the invalidation hierarchy, economics. Memory: history, context editing, compaction, durable memory, checkpoints. The agent loop, tool output as contamination, subagents, thinking. Measurement, debugging, evaluation. Poisoned context, data leakage, cost explosions. Thirty-nine chapters with three fully designed systems.",
+
+    descriptionHu: `Minden kerete ugyanazt üti: **amit a nagyobb ablak nem javít meg.** A kötet tétele az, hogy a kontextus nem tárhely, hanem **költségvetés** — és hogy a legtöbb „a modell hülye" tapasztalat valójában kontextushiba, amely mérhető, felismerhető és megelőzhető.
+
+Az első fejezet szétválasztja, **mi a kontextus, és mi nem**, mert a fogalmat rendszerint összekeverik a prompttal, a memóriával és a visszakereséssel. Utána az **ablak anatómiája**, a **tokonómia** — mérés, tokenizer, tényleges költség —, és **a romlás négy formája**: hogy a hosszú kontextus nem egyszerűen „lassabb", hanem négy különböző módon rontja a kimenetet.
+
+**Amit beleteszünk.** A rendszerprompt, az utasítás és a példák, **az eszközleírás mint kontextus** — amiről ritkán gondolkodnak úgy, pedig húsz eszköz leírása komoly tétel —, a visszakeresés mint kontextuskérdés, a séma és a kimeneti forma, és **a rétegek sorrendje**: miért nem mindegy, mi van elöl.
+
+**A gyorsítótár**, öt fejezetben, mert itt van a legnagyobb megtakarítás és a legtöbb félreértés. Hogyan működik valójában, a **prefix-szabály** és a **csendes rontók** — az az egy beszúrt időbélyeg, amely minden kérésnél elrontja a találatot —, a töréspontok elhelyezése, a gazdaságtan számokkal, és az **invalidálási hierarchia**.
+
+**A memória.** Mi a memória, és mi nem; az előzmény kezelése; **a törlés (context editing)** és **az összegzés (compaction)** szembeállítva — mit veszít melyik —, a tartós memória, és a hosszú feladat ellenőrzőponttal és folytatással.
+
+**Az ágens kontextusa.** Az ágensciklus, **az eszközkimenet mint szennyezés** — a tizenötezer tokenes JSON, amelyből három érték kell —, az alágensek és a kontextusizolálás, az eszközkeresés és a halasztott betöltés, és a gondolkodás mint kontextus.
+
+**A mérés** nélkül az egész találgatás: mit mérj a kontextuson, hogyan ismerd fel a kontextushibát, miért kontextusfüggő a kiértékelés, és mit jelent itt a megfigyelhetőség.
+
+**Ami elromlik.** A nagy tévedés — „töltsük meg az ablakot" —, a **mérgezett kontextus**, az **adatszivárgás a kontextuson át**, és a **költségrobbanás**: hogyan lesz egy működő rendszerből havonta tízszeres számla.
+
+A záró rész a próba: egy **menetrend** a felépítéshez, és **három végigtervezett rendszer** — ÜVEGHÁZ, egy dokumentumalapú asszisztens, teljes kontextustervvel; majd KAPTÁR és PADLÁS.
+
+233 oldal, harminckilenc fejezet. A hivatalos dokumentációból épült, nem emlékezetből.`,
+    descriptionEn: `Every frame in this volume strikes the same point: **what a bigger window does not fix.** Its claim is that context is not storage but a **budget** — and that most experiences of "the model is stupid" are in fact context failures, which can be measured, recognised and prevented.
+
+The first chapter separates **what context is from what it is not**, because the term is routinely conflated with the prompt, with memory and with retrieval. Then the **anatomy of the window**, **token economics** — measurement, tokenizer, actual cost — and **the four forms of decay**: a long context is not simply "slower", it degrades output in four distinct ways.
+
+**What we put in.** The system prompt, instructions and examples, **tool descriptions as context** — rarely thought of that way, though twenty tool descriptions are a serious line item — retrieval as a context question, schemas and output form, and **the order of the layers**: why what comes first matters.
+
+**The cache**, across five chapters, because this is where the largest savings and the most misunderstanding live. How it actually works, the **prefix rule** and the **silent spoilers** — that one injected timestamp which ruins the hit on every request — placing breakpoints, the economics with numbers, and the **invalidation hierarchy**.
+
+**Memory.** What memory is and is not; managing history; **deletion (context editing)** and **summarisation (compaction)** set against each other — what each one loses — durable memory, and the long task with checkpoints and resumption.
+
+**An agent's context.** The agent loop, **tool output as contamination** — the fifteen-thousand-token JSON from which three values are needed — subagents and context isolation, tool search and deferred loading, and thinking as context.
+
+**Without measurement** the whole thing is guesswork: what to measure on the context, how to recognise a context failure, why evaluation is context-dependent, and what observability means here.
+
+**What goes wrong.** The great error — "let's fill the window" — **poisoned context**, **data leakage through the context**, and the **cost explosion**: how a working system turns into a tenfold monthly bill.
+
+The closing part is the test: a **schedule** for building it up, and **three fully designed systems** — GREENHOUSE, a document-based assistant with a complete context plan; then HIVE and ATTIC.
+
+233 pages, thirty-nine chapters. Built from the official documentation, not from memory.`,
+  },
+  {
+    slug: "kubernetes-es-openshift-nagykonyve",
+    // The builder's own output, so rebuilding the book is all it takes for
+    // the next publish to carry the change.
+    file: nk("kubernetes_openshift/A Kubernetes es OpenShift nagykonyve.pdf"),
+    downloadName: "A-Kubernetes-es-OpenShift-nagykonyve.pdf",
+    pages: 226,
+    priceHuf: 4990,
+    author: AUTHOR,
+    series: "Tudományos nagykönyvek",
+    category: "SCIENCE",
+    featured: true,
+    accent: "saffron",
+    mark: "wheel",
+
+    titleHu: "A Kubernetes és OpenShift Nagykönyve",
+    titleEn: "The Great Book of Kubernetes and OpenShift",
+    subtitleHu: "A vezérlőhurok logikájától a vállalati platformig",
+    subtitleEn: "From the logic of the control loop to the enterprise platform",
+    coverTitle: "A Kubernetes és OpenShift",
+    coverSubtitle: "Amit a Kubernetes ad, és amit az OpenShift tesz hozzá",
+
+    blurbHu:
+      "A vezérlőhurok és a kívánt állapot, a vezérlősík darabjai. Pod, Deployment, Service, Ingress — a hálózat, ahogy valójában működik. Tárolás, StatefulSet, PVC, ütemezés, erőforrás, QoS. Névtér, RBAC, ServiceAccount, hálózati házirendek, Helm. OpenShift: Route, BuildConfig, ImageStream, és a Security Context Constraints, amely miatt a Helm-chart elfut. Operátorok, GitOps, fürtfrissítés, többbérlősség, migráció. Hibakeresési térkép és a vállalati valóság. Harminckét fejezet.",
+    blurbEn:
+      "The control loop and desired state, the pieces of the control plane. Pod, Deployment, Service, Ingress — networking as it actually works. Storage, StatefulSet, PVC, scheduling, resources, QoS. Namespaces, RBAC, ServiceAccounts, network policies, Helm. OpenShift: Route, BuildConfig, ImageStream, and the Security Context Constraints that make a Helm chart fall over. Operators, GitOps, cluster upgrades, multi-tenancy, migration. A debugging map and the enterprise reality. Thirty-two chapters.",
+
+    descriptionHu: `A legtöbb Kubernetes-könyv parancsokat tanít. Ez a kötet abból indul, hogy **a Kubernetes nem parancsok gyűjteménye, hanem egy mechanizmus** — a kívánt és a megfigyelt állapot különbségén dolgozó vezérlőhurok —, és hogy minden objektum ennek a mechanizmusnak egy alkalmazása. Aki ezt érti, az nem a kapcsolókat tudja fejből, hanem ki tudja következtetni, mit kell keresni.
+
+Az első fejezet azzal kezd, **mit NEM old meg** a Kubernetes, és **mikor ne vezesd be** — három szervezettel, három helyes válasszal. Mellé az **első év, őszintén**: mi szokott történni az első héten, a harmadik hónapban és a frissítésnél.
+
+**A munkaterhelés.** A pod és a három szonda, amelynek a keverése működő alkalmazásokat öl meg; a kérés és a korlát, amiből a QoS-osztály lesz; az 1-es folyamat, és miért nem hal meg rendesen egy shellel induló konténer. A Deployment és a **hét beállítás, amely együtt kieséstelen kiadást ad**. Service és Ingress: a végpontlista, a DNS öt kérdése, és a kapcsolat, amely nem oszlik el. Konfiguráció és titkok — plusz amit a Secret **nem** véd meg. Tárolás, StatefulSet, Job és DaemonSet.
+
+**A fürt mint közös terület.** Ütemezés, affinitás, taint, és a megszakítás két fajtája, amelyből a PodDisruptionBudget csak az egyiktől véd. Névterek, kvóták, címkerend. RBAC: mit jelent valójában a list ige, és három szerep, amely a gyakorlatban kell. Hálózati házirendek: a kiindulás, hogy **minden nyitva** — és a kötőjel, amely csendes biztonsági hibát okoz. Megfigyelhetőség: a három jel, a riasztás, amire valaki felkel, és mikor kell nyomkövetés. Helm, és az idegen chart, amit nem te írtál.
+
+**Amit az OpenShift tesz hozzá.** Nem alternatíva, hanem disztribúció. A fürtoperátorok, a hitelesítés és az OIDC bekötése. Aztán a kötet gerince: **a Security Context Constraints** — miért nem azzal a felhasználóazonosítóval fut a konténer, amit a kép mond, és miért nem az a válasz, hogy jogosultságot adunk. Route, ImageStream, BuildConfig és S2I.
+
+**Üzemeltetés a valóságban.** Operátorok és CRD, egy adatbázis-operátor üzembe állítása a mentés kipróbálásáig. GitOps: az elcsúszás, az ApplicationSet, és az első hónap, amikor mindenki ki akarja kapcsolni a selfHeal-t. Fürtfrissítés: amit a fürt **előre megmond**, és a kilencpontos ellenőrzőlista. Többbérlősség, migráció mindkét irányban — plusz virtuális gépről. És egy **hibakeresési térkép**, amely nem olvasásra készült, hanem arra a pillanatra, amikor valami nem megy.
+
+A záró rész a tisztesség próbája: **mibe kerül valójában**, licenc és bérköltség együtt; **az első hét egy ismeretlen fürtön** ötnapos menetrendben; és a tíz hiba, amelyből a legtöbb kiesés lesz — amelyek közül **hat az alkalmazás leírásában van**, nem a fürtben.
+
+226 oldal, harminckét fejezet. Minden fejezet egy ellenőrzéssel zárul, amit aznap el tudsz végezni a saját fürtödön.`,
+    descriptionEn: `Most books on Kubernetes teach commands. This volume starts from the claim that **Kubernetes is not a collection of commands but a mechanism** — a control loop working on the difference between desired and observed state — and that every object is one application of that mechanism. Understand it, and you stop memorising flags and start deducing what to look for.
+
+The first chapter begins with what Kubernetes **does not** solve and **when not to adopt it** — three organisations, three correct answers. Alongside it, **the first year, honestly**: what tends to happen in the first week, the third month, and at the first upgrade.
+
+**The workload.** The pod and the three probes whose confusion kills working applications; requests and limits, from which the QoS class follows; process 1, and why a container started by a shell never shuts down cleanly. The Deployment and **the seven settings that together give a rollout with no dropped requests**. Services and Ingress: the endpoint list, the five questions DNS asks, and the connection that refuses to balance. Configuration and secrets — plus what a Secret does **not** protect. Storage, StatefulSets, Jobs and DaemonSets.
+
+**The cluster as shared ground.** Scheduling, affinity, taints, and the two kinds of disruption, only one of which a PodDisruptionBudget guards against. Namespaces, quotas, a labelling scheme. RBAC: what the list verb really grants, and three roles you end up needing. Network policies: the starting point that **everything is open** — and the single hyphen that creates a silent security hole. Observability: the three signals, the alert someone gets out of bed for, and when tracing is warranted. Helm, and the third-party chart you did not write.
+
+**What OpenShift adds.** Not an alternative but a distribution. Cluster operators, authentication, and wiring up OIDC. Then the spine of the book: **Security Context Constraints** — why the container does not run as the user ID the image specifies, and why granting privileges is not the answer. Routes, ImageStreams, BuildConfigs and S2I.
+
+**Operations in reality.** Operators and CRDs, putting a database operator into service all the way to testing the backup. GitOps: drift, ApplicationSets, and the first month when everyone wants to turn selfHeal off. Cluster upgrades: what the cluster **tells you in advance**, and a nine-point checklist. Multi-tenancy, migration in both directions — plus from a virtual machine. And a **debugging map** written not for reading but for the moment something breaks.
+
+The closing part is the test of honesty: **what it actually costs**, licence and salary together; **the first week on an unfamiliar cluster** as a five-day plan; and the ten mistakes behind most outages — **six of which live in the application manifest**, not in the cluster.
+
+226 pages, thirty-two chapters. Every chapter ends with one check you can run on your own cluster that day.`,
+  },
+  {
     slug: "llm-agensbiztonsag-nagykonyve",
     // The builder's own output, so rebuilding the book is all it takes for
     // the next publish to carry the change.

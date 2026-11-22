@@ -28,7 +28,7 @@ import { renderCover, type AccentName, type MarkName } from "./make-cover.mts";
 import { CATALOGUE, type CatalogueEntry } from "./catalogue.mts";
 import { BOOKLET_MAX_PAGES } from "../src/lib/book-kind.ts";
 import { pdfPageCount } from "./pdf-pages.mts";
-import { storeFile } from "../src/lib/storage.ts";
+import { storeFile, storageDriver } from "../src/lib/storage.ts";
 
 for (const file of [".env.local", ".env"]) {
   try {
@@ -113,12 +113,19 @@ async function signIn(email: string, password: string): Promise<void> {
 // --- uploading ---
 
 /**
- * Writes a book file to wherever the app is configured to store things.
+ * Writes a book file to wherever the *live site* stores things.
  *
- * This used to call Vercel Blob directly through the browser-upload route.
- * It now goes through the same storage layer the running app uses, so the
- * script cannot write to one store while the site reads from another —
- * which is exactly what happened when Blob was suspended mid-migration.
+ * It asks the site to sign an upload and then PUTs the bytes straight to the
+ * bucket. Two reasons it works this way rather than calling storeFile() here:
+ *
+ *  - the store is whatever the running app uses, so the script cannot write to
+ *    one place while the site reads from another (that is what happened when
+ *    Blob was suspended mid-migration);
+ *  - and the script needs no storage credentials of its own, only an admin
+ *    password. The keys stay on Vercel.
+ *
+ * It falls back to storeFile() when the credentials *are* present locally,
+ * which is how local development and the one-shot migrations run.
  */
 async function uploadFile(
   pathname: string,
@@ -126,11 +133,43 @@ async function uploadFile(
   visibility: "public" | "private",
   contentType: string,
 ): Promise<{ storage: "BLOB" | "LOCAL" | "R2"; url: string; pathname: string }> {
-  const stored = await storeFile(pathname, bytes, { visibility, contentType });
+  if (storageDriver() === "r2") {
+    const stored = await storeFile(pathname, bytes, { visibility, contentType });
+    return { storage: stored.storage, url: stored.url, pathname: stored.pathname };
+  }
+
+  const signRes = await fetch(`${SITE}/api/admin/r2-upload`, {
+    method: "POST",
+    headers: { "content-type": "application/json", cookie: cookieHeader() },
+    body: JSON.stringify({ pathname, contentType }),
+  });
+  if (!signRes.ok) {
+    throw new Error(
+      `could not sign an upload for ${pathname}: ${signRes.status} ${await signRes.text()}`,
+    );
+  }
+  const { uploadUrl, pathname: key } = (await signRes.json()) as {
+    uploadUrl: string;
+    pathname: string;
+  };
+
+  const putRes = await fetch(uploadUrl, {
+    method: "PUT",
+    headers: { "content-type": contentType },
+    body: new Uint8Array(bytes),
+  });
+  if (!putRes.ok) {
+    throw new Error(
+      `upload of ${pathname} failed: ${putRes.status} ${await putRes.text()}`,
+    );
+  }
+
+  // Mirrors what storeFile() returns for R2: a private bucket has no
+  // browser-reachable URL, so public assets are addressed by our own route.
   return {
-    storage: stored.storage,
-    url: stored.url,
-    pathname: stored.pathname,
+    storage: "R2",
+    url: visibility === "public" ? `/api/assets/${key}` : "",
+    pathname: key,
   };
 }
 
@@ -328,7 +367,11 @@ function storefrontOrder(entries: CatalogueEntry[]): CatalogueEntry[] {
 }
 
 async function main(): Promise<void> {
-  if (!DRY_RUN) {
+  // Signing in only buys one thing: the right to have an upload signed by the
+  // live site (see uploadFile). With storage credentials present locally there
+  // is nothing to ask the site for, so an admin password is not required
+  // either — which keeps the set of secrets this script needs to a minimum.
+  if (!DRY_RUN && storageDriver() !== "r2") {
     await signIn(need("ADMIN_EMAIL"), need("ADMIN_PASSWORD"));
   }
 

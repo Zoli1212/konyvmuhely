@@ -19,6 +19,122 @@ const SERIES = "Ezoterikus nagykönyvek";
 
 export const ESOTERIC_BOOKS: CatalogueEntry[] = [
   {
+    slug: "gyogyito-meditaciok-es-foldelesek-nagykonyve",
+    // The builder's own output, so rebuilding the book is all it takes for
+    // the next publish to carry the change.
+    file: f("gyogyito_meditaciok/Gyogyito meditaciok es foldelesek.pdf"),
+    downloadName: "A-gyogyito-meditaciok-es-foldelesek-nagykonyve.pdf",
+    pages: 228,
+    priceHuf: 4990,
+    author: AUTHOR,
+    series: SERIES,
+    category: "ESOTERIC",
+    featured: true,
+    accent: "jade",
+    mark: "lotus",
+
+    titleHu: "A Gyógyító Meditációk és Földelések Nagykönyve",
+    titleEn: "The Great Book of Healing Meditations and Grounding",
+    subtitleHu: "303 gyakorlat — mire való, mikor ne, és mit tegyél, ha nem fog",
+    subtitleEn: "303 practices — what each is for, when not to, and what to do when it fails",
+    coverTitle: "Gyógyító Meditációk",
+    coverSubtitle: "Földelések és 303 gyakorlat",
+
+    blurbHu:
+      "Mi a földelés, és mi történik közben. A hat alapföldelés, földelés állva, ülve, fekve, járva — és mások előtt, hogy ne lássák. Erős állapotok: pánik, düh, sírás, lefagyás. Légzés, hideg és meleg, testpásztázás, feszülés és elengedés, a fájdalom gyakorlatai, az alvás. Has, szív, mellkas. Fény, gyógyító alak, önegyüttérzés, metta és tonglen, a beteg testrész megszólítása, érintés. Gyász, betegségszorongás, vizsgálat és műtét, krónikus betegség, kezelés alatt, kísérés a kórházi ágy mellett. Kimerültség, nyomott hangulat, trauma után. Negyvenkét fejezet, 303 gyakorlat, hétrészes gyakorlattárral.",
+    blurbEn:
+      "What grounding is and what happens during it. The six basic groundings, grounding standing, sitting, lying down, walking — and in front of others, unnoticed. Intense states: panic, rage, weeping, freezing. Breath, cold and heat, body scanning, tensing and releasing, practices for pain, sleep. Belly, heart, chest. Light, the healing figure, self-compassion, metta and tonglen, addressing the ill part of the body, touch. Grief, health anxiety, tests and surgery, living with chronic illness, during treatment, sitting with someone in hospital. Exhaustion, low mood, after trauma. Forty-two chapters, 303 practices, with a seven-part practice library.",
+
+    descriptionHu: `Ez a kötet nem arról szól, hogy a meditáció meggyógyít. Arról szól, **mit tudsz megtenni a testeddel és a figyelmeddel**, amikor fáj, amikor félsz, amikor nem jön az alvás, és amikor valaki mellett kell ülni a kórházban.
+
+Az első fejezet azzal kezd, **mi a földelés, és mi történik közben** — élettanilag, nem képletesen. Utána a **hat alapföldelés**, és mindjárre a gyakorlati változatok: állva, ülve, fekve, járva, és külön fejezetben **mások előtt**, hogy ne lássák. Ez a könyv alapállása: a gyakorlat akkor jó, ha a buszon, a váróban és a tárgyalóasztalnál is elvégezhető.
+
+**Az erős állapotok** fejezete az, amiért sokan elővennék: pánik, düh, sírás, lefagyás — mindegyikhez más gyakorlat, mert nem ugyanaz a baj. Mellé a légzés, a **hideg, a meleg és a víz**, a testpásztázás, a feszülés és az elengedés, a **fájdalom gyakorlatai**, és az alvás és az éjszaka külön fejezetben.
+
+**A test tájai szerint:** a has, a gyomor, az emésztés; a szív, a vérnyomás, a mellkas; a mozgó földelés.
+
+**A befelé fordulók:** a fény gyakorlatai, a **gyógyító alak**, az önegyüttérzés, a **metta és a tonglen**, a beteg testrész megszólítása, és az érintés.
+
+**Az élethelyzetek**, ahol ezek kelleni szoktak, fejezetenként: a gyász; a félelem és a betegségszorongás; **vizsgálat, beavatkozás, műtét**; krónikus betegséggel élni; kezelés alatt; **kísérés a kórházi ágy mellett**; a kimerültség és a kiégés; a nyomott hangulat napi rendje; és **trauma után: amit lehet és amit nem.**
+
+Két fejezet a tisztesség próbája. **„Amikor nem fog"** — mert néha nem fog, és akkor nem a gyakorlóval van a baj. És **„a gyakorlás és az orvoslás"**: hol van a határ, mi az, amit ez nem helyettesít, és mikor kell orvoshoz menni ahelyett, hogy gyakorolnál. Mellé egy fejezet arról, **honnan jönnek ezek a hagyományok**, mert a forrást illik megnevezni.
+
+A kötet második fele **hétrészes gyakorlattár**: a hétköznapok; ciklusok és életszakaszok; késztetés és szokás; a kapcsolatok; amiből a többi él; teljesítményhelyzetek; és az élet nagy terhelései. A függelékben mutatók, kinyomtatható lapok és szójegyzék.
+
+Minden gyakorlat ugyanazt a hat rovatot kapja — köztük azt, hogy **mire való** és hogy **mikor ne**. 228 oldal, negyvenkét fejezet, 303 számozott gyakorlat.`,
+    descriptionEn: `This volume is not about meditation curing you. It is about **what you can do with your body and your attention** when it hurts, when you are afraid, when sleep will not come, and when you have to sit beside someone in hospital.
+
+The first chapter begins with **what grounding is and what happens during it** — physiologically, not figuratively. Then the **six basic groundings**, and immediately the practical variants: standing, sitting, lying down, walking, and a separate chapter on doing it **in front of others** without being noticed. That is this book's basic stance: a practice is good if it also works on the bus, in a waiting room and at a meeting table.
+
+**The chapter on intense states** is the one many would reach for: panic, rage, weeping, freezing — a different practice for each, because they are not the same trouble. Alongside them breath, **cold, heat and water**, body scanning, tensing and releasing, **practices for pain**, and sleep and the night in a chapter of its own.
+
+**By region of the body:** belly, stomach, digestion; heart, blood pressure, chest; grounding in movement.
+
+**The inward ones:** practices of light, the **healing figure**, self-compassion, **metta and tonglen**, addressing the ill part of the body, and touch.
+
+**The life situations** where these tend to be needed, chapter by chapter: grief; fear and health anxiety; **tests, procedures, surgery**; living with chronic illness; during treatment; **sitting beside a hospital bed**; exhaustion and burnout; a daily order for low mood; and **after trauma: what is possible and what is not.**
+
+Two chapters are the test of honesty. **"When it does not work"** — because sometimes it does not, and then the fault is not the practitioner's. And **"practice and medicine"**: where the boundary runs, what this does not replace, and when to see a doctor instead of practising. Beside them a chapter on **where these traditions come from**, because a source deserves naming.
+
+The second half of the volume is a **seven-part practice library**: everyday life; cycles and stages of life; urges and habits; relationships; what the rest lives on; situations of performance; and life's great burdens. The appendix holds indexes, printable sheets and a glossary.
+
+Every practice carries the same six fields — among them **what it is for** and **when not to**. 228 pages, forty-two chapters, 303 numbered practices.`,
+  },
+  {
+    slug: "kasmiri-saivizmus-nagykonyve",
+    // The builder's own output, so rebuilding the book is all it takes for
+    // the next publish to carry the change.
+    file: f("kasmiri_saivizmus_nagykonyve/A kasmiri saivizmus nagykonyve.pdf"),
+    downloadName: "A-kasmiri-saivizmus-nagykonyve.pdf",
+    pages: 127,
+    priceHuf: 4990,
+    author: AUTHOR,
+    series: SERIES,
+    category: "ESOTERIC",
+    featured: true,
+    accent: "lapis",
+    mark: "flame",
+
+    titleHu: "A Kasmíri Saivizmus és a Vidnyána-Bhairava Tantra Nagykönyve",
+    titleEn: "The Great Book of Kashmir Shaivism and the Vijnana Bhairava Tantra",
+    subtitleHu: "A világ mint Siva és Sakti lüktetése — és a 112 meditációs kapu",
+    subtitleEn: "The world as the pulse of Shiva and Shakti — and the 112 gates of meditation",
+    coverTitle: "A Kasmíri Saivizmus",
+    coverSubtitle: "A Vidnyána-Bhairava Tantra 112 kapuja",
+
+    blurbHu:
+      "A nemdualista Siva-tantra egésze egy kötetben. Prakása és Vimarsa, a szpanda, a Felismerés útja; a valóság harminchat rétege a tiszta Siva-tudattól a Föld elemig; az öt burok és a három fátyol. A Tantrálóka négy kapuja — Ánava, Sákta, Sámbhava, Anupája —, a Trika finomteste, Pará-váks és az ötven Mátriká. Majd a Vidnyána-Bhairava Tantra mind a 112 meditációs kapuja, tizenegy fejezetben végigvezetve. A Siva-szútrák és a Szpanda-káriká szintézise, a Krama tizenkét Kálija, saktipáta és a tantrikus életmód. Huszonkét fejezet, 112 gyakorlat, nagykatalógussal és szanszkrit szószedettel.",
+    blurbEn:
+      "The whole of non-dual Shaiva tantra in one volume. Prakasha and Vimarsha, spanda, the path of Recognition; the thirty-six layers of reality from pure Shiva-consciousness down to the element Earth; the five sheaths and the three veils. The four gates of the Tantraloka — Anava, Shakta, Shambhava, Anupaya — the subtle body of the Trika, Para-vak and the fifty Matrikas. Then all 112 meditation gates of the Vijnana Bhairava Tantra, worked through across eleven chapters. A synthesis of the Shiva Sutras and the Spanda Karika, the twelve Kalis of the Krama, shaktipata and the tantric way of life. Twenty-two chapters, 112 practices, with a full catalogue and a Sanskrit glossary.",
+
+    descriptionHu: `Van egy tantrikus hagyomány, amely nem a világtól való elfordulással kezd, hanem **a világ igenlésével**: ami van, az Siva és Sakti élő lüktetése. A kasmíri saivizmus forradalma pontosan ez — és ebből következik, hogy nála a gyakorlat nem elvonulás, hanem **a hétköznapi tapasztalat kapuvá alakítása**.
+
+Az első rész a tant teszi le. **Prakása és Vimarsa** — a fény és az öntudat —, a **szpanda**, vagyis az a rezgés, amely a tudat sajátja, és a **Felismerés útja** (pratjabhidnyá). Aztán a **harminminhat tattva**: a valóság rétegei a tiszta Siva-tudattól a Föld elemig, végigvezetve. És a fordított kérdés, amely az egészet értelmessé teszi: **hogyan felejti el magát a végtelen tudat** — az öt burok és a három fátyol.
+
+**A Tantrálóka négy kapuja.** Abhinavagupta rendszerezése négy megközelítést ismer, és a sorrendjük nem nehézségi, hanem a befogadó természetéről szól: **ánava** (az eszközök útja), **sákta** (az erő útja), **sámbhava** (a kegyelem útja) és **anupájá** — az út, amely nem út. Mellé a **Trika finomteste**: prána, apána, udána és a központi csatorna; majd **a teremtő hang** — Pará-váks, az ötven Mátriká és a mantrák működése.
+
+**Aztán a kötet gerince: a Vidnyána-Bhairava Tantra.** Az Istennő egyetlen kérdése és Bhairava száztizenkét válasza, tizenegy fejezetben, kapucsoportok szerint végigvezetve: a **két lélegzet közötti szünet**, a központi csatorna és a szív-lótusz, a test mint üres égbolt, a **lecsengő harangszó** és az A-U-M üressége, a pislogás nélküli tekintet, a gyönyör és a szerelem kapui, a **hirtelen meglepődés** és az érzelmi sokk, a fájdalom átlényegítése, a **két gondolat közötti rés**, végül a mindent átható Bhairava-tudat.
+
+A záró rész a hagyomány többi ága: a **Siva-szútrák** és a **Szpanda-káriká** szintézise, a **Krama** tizenkét Kálijának kereke és az unmílana-szamádhi, végül **saktipáta, a Guru és a tantrikus életmód a modern világban** — ahol kimondatik, mit jelent ez ma, és mit nem.
+
+A függelék a használható része: **mind a 112 kapu nagykatalógusa**, szanszkrit szószedet és a források.
+
+127 oldal, huszonkét fejezet, 112 számozott gyakorlat.`,
+    descriptionEn: `There is a tantric tradition that does not begin by turning away from the world but by **affirming it**: what is, is the living pulse of Shiva and Shakti. That is precisely the revolution of Kashmir Shaivism — and it follows that here practice is not withdrawal but **turning ordinary experience into a gate**.
+
+The first part lays down the doctrine. **Prakasha and Vimarsha** — light and self-awareness — **spanda**, the vibration proper to consciousness itself, and the **path of Recognition** (pratyabhijna). Then the **thirty-six tattvas**: the layers of reality from pure Shiva-consciousness down to the element Earth, worked through in order. And the inverted question that makes sense of the whole: **how does infinite consciousness forget itself** — the five sheaths and the three veils.
+
+**The four gates of the Tantraloka.** Abhinavagupta's systematisation recognises four approaches, and their order is not one of difficulty but of the practitioner's nature: **anava** (the way of means), **shakta** (the way of energy), **shambhava** (the way of grace) and **anupaya** — the way that is no way. Alongside them the **subtle body of the Trika**: prana, apana, udana and the central channel; then **creative sound** — Para-vak, the fifty Matrikas and how mantra works.
+
+**Then the spine of the volume: the Vijnana Bhairava Tantra.** The Goddess's single question and Bhairava's hundred and twelve answers, worked through across eleven chapters by groups of gates: the **pause between two breaths**, the central channel and the heart-lotus, the body as empty sky, the **fading sound of a bell** and the emptiness of A-U-M, the unblinking gaze, the gates of pleasure and of love, **sudden surprise** and emotional shock, the transmutation of pain, the **gap between two thoughts**, and finally the all-pervading Bhairava-consciousness.
+
+The closing part covers the tradition's other branches: a synthesis of the **Shiva Sutras** and the **Spanda Karika**, the wheel of the twelve Kalis of the **Krama** and unmilana-samadhi, and finally **shaktipata, the Guru and the tantric way of life in the modern world** — where it is said plainly what this means today, and what it does not.
+
+The appendix is the usable part: **a full catalogue of all 112 gates**, a Sanskrit glossary and the sources.
+
+127 pages, twenty-two chapters, 112 numbered practices.`,
+  },
+  {
     slug: "joslas-nagykonyve",
     // The builder's own output, so rebuilding the book is all it takes for
     // the next publish to carry the change.
