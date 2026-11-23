@@ -142,6 +142,7 @@ export async function countPublishedByCategory(): Promise<
     YOGA: 0,
     ESOTERIC: 0,
     SCIENCE: 0,
+    OTHER: 0,
   };
   for (const row of rows) counts[row.category] = row._count._all;
   return counts;

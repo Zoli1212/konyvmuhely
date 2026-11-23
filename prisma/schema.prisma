@@ -64,6 +64,7 @@ enum BookCategory {
   YOGA
   ESOTERIC
   SCIENCE
+  OTHER
 }
 
 enum StorageKind {

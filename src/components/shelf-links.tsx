@@ -22,6 +22,7 @@ const SLUGS: Record<BookCategory, string> = {
   YOGA: "yoga",
   ESOTERIC: "esoteric",
   SCIENCE: "science",
+  OTHER: "other",
 };
 
 export function shelfHref(locale: Locale, category: BookCategory): string {
@@ -34,6 +35,7 @@ export function readShelf(raw: string | undefined): BookCategory {
   if (raw === "yoga") return "YOGA";
   if (raw === "esoteric") return "ESOTERIC";
   if (raw === "science") return "SCIENCE";
+  if (raw === "other") return "OTHER";
   // Buddhism is the default: it is what the shop is named after and where
   // most of the catalogue sits. An unrecognised value lands here rather
   // than on an empty page.
@@ -59,6 +61,7 @@ export function ShelfLinks({
     { key: "YOGA", label: t.books.categoryYoga },
     { key: "ESOTERIC", label: t.books.categoryEsoteric },
     { key: "SCIENCE", label: t.books.categoryScience },
+    { key: "OTHER", label: t.books.categoryOther },
   ];
 
   return (

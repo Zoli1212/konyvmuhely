@@ -34,7 +34,7 @@ export type CatalogueEntry = {
   /** Marks the title 18+ in the shop. */
   ageRestricted?: boolean;
   /** Which shelf it sits on. Defaults per series. */
-  category?: "BUDDHIST" | "YOGA" | "ESOTERIC" | "SCIENCE";
+  category?: "BUDDHIST" | "YOGA" | "ESOTERIC" | "SCIENCE" | "OTHER";
 
   /**
    * Further editions of the same book. Buying the book grants every file
@@ -392,9 +392,7 @@ import { TIBETAN_BOOKLETS } from "./catalogue-tibeti.mts";
 import { BUDDHIST_BOOKS } from "./catalogue-buddhista.mts";
 import { ESOTERIC_BOOKS } from "./catalogue-ezoteria.mts";
 import { SCIENCE_BOOKS } from "./catalogue-tudomany.mts";
-import { BUDDHIST_BOOKS } from "./catalogue-buddhista.mts";
-import { ESOTERIC_BOOKS } from "./catalogue-ezoteria.mts";
-import { SCIENCE_BOOKS } from "./catalogue-tudomany.mts";
+import { OTHER_BOOKS } from "./catalogue-egyeb.mts";
 
 /**
  * The order within each kind. Reordering here reorders the shop.
@@ -410,6 +408,7 @@ export const CATALOGUE: CatalogueEntry[] = [
   ...BUDDHIST_BOOKS,
   ...ESOTERIC_BOOKS,
   ...SCIENCE_BOOKS,
+  ...OTHER_BOOKS,
   // --- booklets ---
   ...HANDBOOKS,
   ...TIBETAN_BOOKLETS,
