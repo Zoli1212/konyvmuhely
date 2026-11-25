@@ -19,6 +19,72 @@ const SERIES = "Ezoterikus nagykönyvek";
 
 export const ESOTERIC_BOOKS: CatalogueEntry[] = [
   {
+    slug: "mediumitas-nagykonyve",
+    // The builder's own output, so rebuilding the book is all it takes for
+    // the next publish to carry the change.
+    file: f("mediumitas_nagykonyve/A mediumitas nagykonyve.pdf"),
+    downloadName: "A-mediumitas-nagykonyve.pdf",
+    pages: 253,
+    priceHuf: 4990,
+    author: AUTHOR,
+    series: SERIES,
+    category: "ESOTERIC",
+    featured: true,
+    accent: "amethyst",
+    mark: "flame",
+
+    titleHu: "A Médiumitás Nagykönyve",
+    titleEn: "The Great Book of Mediumship",
+    subtitleHu: "A csendtől a demonstrációig — 210 eljárás és egy kilencven napos program",
+    subtitleEn: "From silence to demonstration — 210 procedures and a ninety-day programme",
+    coverTitle: "A Médiumitás Nagykönyve",
+    coverSubtitle: "Gyakorlás, bizonyíték, etika",
+
+    blurbHu:
+      "Az érzékelés négy csatornája — látás, hallás, érzés, tudás —, a médiumi állapot, a nyitás, a zárás és a földelés. A napló és a kalibráció: honnan tudod, hogy jól dolgozol. Szimbólumrendszer, fejlesztőkör, vak gyakorlás. A kapcsolat felvétele, a bizonyíték fajtái, az üzenet és a lezárás — és amikor nem jön semmi. Transz, automatikus írás, beszélt közvetítés, szellemtábla. A gyászoló ember, a negyvenperces ülés, a demonstráció. A hidegolvasás felismerése, a pszichiátriai határ, a kiégés, az etika és az ár. Negyvenkét fejezet, 210 eljárás, kilencven napos programmal.",
+    blurbEn:
+      "The four channels of perception — seeing, hearing, feeling, knowing — the mediumistic state, opening, closing and grounding. The journal and calibration: how you know whether you are working well. A symbol system, a development circle, blind practice. Making contact, the kinds of evidence, the message and the close — and what to do when nothing comes. Trance, automatic writing, spoken transmission, the talking board. The grieving person, the forty-minute sitting, the demonstration. Recognising cold reading, the psychiatric boundary, burnout, ethics and the fee. Forty-two chapters, 210 procedures, with a ninety-day programme.",
+
+    descriptionHu: `Ez a kötet nem azzal foglalkozik, hogy bizonyítsa vagy cáfolja a médiumitást. Azzal foglalkozik, **hogyan kell rendesen csinálni** — és ebbe beletartozik az is, hogy mikor ne csináld, és hogyan ismerd fel, amikor valaki más csinálja rosszul.
+
+Az első fejezetek a vázat teszik le: **mi a médiumitás**, honnan jön a hagyomány, és **az érzékelés négy csatornája** — a belső látás, a belső hallás, az érzés és a tudás. Mindegyik külön fejezetet kap, mert mindegyik máshogy fejleszthető, és a legtöbben hármat elhanyagolnak a negyedik miatt.
+
+**A biztonság előbb jön, mint a gyakorlás.** A médiumi állapot; a **nyitás, zárás, földelés** hármasa; a védelem és a határok. Majd **a napló és a kalibráció**, ami a kötet gerince: anélkül, hogy visszanézhető nyoma van a munkádnak, nem tudod megmondani, fejlődsz-e, vagy csak magabiztosabb lettél ugyanabban.
+
+**A gyakorlás** a csenddel kezd — ez az alapgyakorlat —, aztán a négy csatorna fejlesztése, a **saját szimbólumrendszer** kiépítése, a **fejlesztőkör** és a **vak gyakorlás**, ahol nem tudod, kinek dolgozol. Ez utóbbi az egyetlen módja annak, hogy a visszajelzés valamit érjen.
+
+**Az ülés menete**, lépésről lépésre: a kapcsolat felvétele, **a bizonyíték** és annak fajtái, az üzenet, a lezárás. És külön fejezet arról, **amikor nem jön semmi** — mert jön ilyen, és ilyenkor nem kitalálni kell.
+
+**A haladó formák:** a transz és a transzmunka kezelése, az automatikus írás, a beszélt közvetítés, a szellemtábla és a kommunikációs eszközök, a médiumi gyógyítás. Mellettük egy fejezet **a fizikai jelenségekről és a csalás történetéről** — mert ennek a hagyománynak ez is a része, és aki nem ismeri, az megismétli.
+
+**A valódi helyzetek**, ahol ez végül történik: **a gyászoló ember**, a negyvenperces ülés, a demonstráció, a helyek és a „nyugtalan ház", az eltűnt emberek és a bűnügyek, az online és telefonos ülés.
+
+És négy fejezet, amitől ez a könyv használható: **a kiégés és a túlterhelés**, **az etika és az ár**, **a hidegolvasás felismerése** — hogy tudd, mit csinálsz te, és mit csinál, aki trükközik —, és **a pszichiátriai határ**: mikor nem médium kell, hanem orvos.
+
+A záró rész **egy kilencven napos program**, amely a könyv gyakorlatait sorrendbe teszi, plusz a függelék.
+
+253 oldal, negyvenkét fejezet, 210 számozott eljárás.`,
+    descriptionEn: `This volume is not concerned with proving or disproving mediumship. It is concerned with **how to do it properly** — and that includes when not to do it, and how to recognise someone else doing it badly.
+
+The opening chapters lay down the frame: **what mediumship is**, where the tradition comes from, and **the four channels of perception** — inner seeing, inner hearing, feeling and knowing. Each gets a chapter of its own, because each develops differently, and most people neglect three of them in favour of the fourth.
+
+**Safety comes before practice.** The mediumistic state; the triad of **opening, closing, grounding**; protection and boundaries. Then **the journal and calibration**, which is the book's spine: without a reviewable record of your work you cannot tell whether you are improving or have merely grown more confident in the same thing.
+
+**Practice** begins with silence — the basic exercise — then developing the four channels, building **your own symbol system**, the **development circle**, and **blind practice**, where you do not know whom you are working for. That last is the only way feedback is worth anything.
+
+**The course of a sitting**, step by step: making contact, **evidence** and its kinds, the message, the close. And a separate chapter on **when nothing comes** — because it does, and that is not the moment to invent.
+
+**The advanced forms:** trance and managing trance work, automatic writing, spoken transmission, the talking board and communication devices, mediumistic healing. Beside them a chapter on **physical phenomena and the history of fraud** — because that too belongs to this tradition, and whoever does not know it repeats it.
+
+**The real situations** where this finally happens: **the grieving person**, the forty-minute sitting, the demonstration, places and the "restless house", missing persons and criminal cases, sittings online and by telephone.
+
+And four chapters that make the book usable: **burnout and overload**, **ethics and the fee**, **recognising cold reading** — so you know what you are doing and what someone running a trick is doing — and **the psychiatric boundary**: when what is needed is not a medium but a doctor.
+
+The closing part is **a ninety-day programme** that puts the book's exercises in order, plus the appendix.
+
+253 pages, forty-two chapters, 210 numbered procedures.`,
+  },
+  {
     slug: "gyogyito-meditaciok-es-foldelesek-nagykonyve",
     // The builder's own output, so rebuilding the book is all it takes for
     // the next publish to carry the change.
