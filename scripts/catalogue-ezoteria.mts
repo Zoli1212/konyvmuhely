@@ -19,6 +19,68 @@ const SERIES = "Ezoterikus nagykönyvek";
 
 export const ESOTERIC_BOOKS: CatalogueEntry[] = [
   {
+    slug: "szerelem-nagykonyve",
+    // The builder's own output, so rebuilding the book is all it takes for
+    // the next publish to carry the change.
+    file: f("szerelem_nagykonyve/A szerelem nagykonyve.pdf"),
+    downloadName: "A-szerelem-nagykonyve.pdf",
+    pages: 255,
+    priceHuf: 4990,
+    author: AUTHOR,
+    series: SERIES,
+    category: "ESOTERIC",
+    featured: true,
+    accent: "copper",
+    mark: "lotus",
+
+    titleHu: "A Szerelem Nagykönyve",
+    titleEn: "The Great Book of Love",
+    subtitleHu: "A saját állapotodtól az oldásig — 276 gyakorlat",
+    subtitleEn: "From your own state to the untying — 276 practices",
+    coverTitle: "A Szerelem Nagykönyve",
+    coverSubtitle: "Vonzás, kötelék, karbantartás, oldás",
+
+    blurbHu:
+      "A saját állapotod, a kötődési mintád, az önérték, a jelenlét — mert a vonzás ezen áll, nem fogáson. A találkozás terepei, az első beszélgetés, az első hetek. A szerelmi munka törvényei, a vonzás munkái, védelem, tisztítás, visszahívás, és az energetikai kötelék. A másik olvasása, a feltárulkozás, a bizalom, a féltékenység, a határok. A vágy természete, az eltérő vágyszint, a kihűlt ágy. Veszekedés és javítás, pénz, család, távolság, rutin, karbantartás. A kihűlés jelei, a harmadik, a döntés, a szakítás, a gyász, az oldás, az egyedüllét. Negyvenhat fejezet, 276 gyakorlat, programmal.",
+    blurbEn:
+      "Your own state, your attachment pattern, self-worth, presence — because attraction rests on these, not on technique. Where people meet, the first conversation, the first weeks. The laws of love magic, workings of attraction, protection, cleansing, calling back, and the energetic cord. Reading the other, self-disclosure, trust, jealousy, boundaries. The nature of desire, mismatched desire, the cooled bed. Quarrels and repair, money, family, distance, routine, maintenance. The signs of cooling, the third person, the decision, the breakup, grief, the untying, being alone. Forty-six chapters, 276 practices, with a programme.",
+
+    descriptionHu: `A szerelemről szóló könyvek két csoportra oszlanak: az egyik lélektant ad fogás nélkül, a másik fogásokat ad anyag nélkül. Ez a kötet a kettő közé áll — és onnan kezd, **ahol a tét valójában van: nálad.**
+
+Az első nyolc fejezet nem a másikról szól. **A saját állapotod**, a **kötődési mintád**, az, hogy **mit akarsz valójában**, az **önérték**, a **szív központja**, a **jelenlét**, és **a test, amit viszel.** Ez a sorrend a kötet állítása: a vonzás nem fogáson áll, hanem azon, mi van, amikor belépsz egy helyiségbe.
+
+**A találkozás:** a terepek, az első beszélgetés, az első hetek, és **az erotikus töltés** — hogy mi az, amit nem lehet megjátszani.
+
+**A szerelmi munka** három fejezete az, amiért ez nem önsegítő könyv: **a munkák törvényei** (mit szabad, mit nem, és miért), **a vonzás munkái**, majd **védelem, tisztítás, visszahívás.** Ehhez tartozik az **energetikai kötelék** fejezete: hogyan keletkezik, mit tart életben, és mit kezdj vele, ha már nem kellene.
+
+**A kapcsolat** fejezetei a hétköznapot veszik: a másik olvasása, a feltárulkozás, a bizalom, **a féltékenység**, a határok. Majd a vágy oldala külön: a vágy természete, az erotikus beszélgetés, **a két test összehangolása**, a hosszú táv vágya, **az eltérő vágyszint** és **a kihűlt ágy** — két olyan fejezet, amiről a legtöbb könyv hallgat.
+
+**Ami elromlik, és ami javítható:** a hűség kérdése, **a veszekedés anatómiája**, **a javítás**, a pénz, a család és a külvilág, a távolság, a rutin, és **a karbantartás** — mert a kapcsolat nem állapot, hanem munka.
+
+És a kötet nem áll meg a szép résznél. **A kihűlés jelei**, **a harmadik**, **a döntés**, **a szakítás**, **a gyász**, **az oldás** — a kötelék tényleges elengedése —, végül **az egyedüllét**: nem vigaszként, hanem önálló állapotként, amelynek saját gyakorlatai vannak.
+
+A záró rész **a program**, amely a könyv gyakorlatait sorrendbe teszi, plusz a függelék.
+
+255 oldal, negyvenhat fejezet, 276 számozott gyakorlat.`,
+    descriptionEn: `Books about love fall into two groups: one offers psychology without technique, the other technique without substance. This volume stands between them — and begins **where the stakes actually are: with you.**
+
+The first eight chapters are not about the other person. **Your own state**, your **attachment pattern**, **what you actually want**, **self-worth**, the **centre of the heart**, **presence**, and **the body you carry.** That order is the book's claim: attraction does not rest on technique but on what is there when you walk into a room.
+
+**Meeting:** where it happens, the first conversation, the first weeks, and **erotic charge** — what cannot be faked.
+
+**Love magic** gets three chapters, and they are why this is not a self-help book: **the laws of such workings** (what is permitted, what is not, and why), **workings of attraction**, then **protection, cleansing, calling back.** With them belongs the chapter on the **energetic cord**: how it forms, what keeps it alive, and what to do with one that should no longer be there.
+
+**The relationship** chapters take the everyday: reading the other, self-disclosure, trust, **jealousy**, boundaries. Then desire separately: the nature of desire, erotic conversation, **attuning two bodies**, desire over the long run, **mismatched desire** and **the cooled bed** — two chapters most books pass over.
+
+**What breaks, and what can be repaired:** the question of fidelity, **the anatomy of a quarrel**, **repair**, money, family and the outside world, distance, routine, and **maintenance** — because a relationship is not a state but work.
+
+And the volume does not stop at the pleasant part. **The signs of cooling**, **the third person**, **the decision**, **the breakup**, **grief**, **the untying** — actually letting the cord go — and finally **being alone**: not as consolation but as a condition of its own, with practices of its own.
+
+The closing part is **the programme**, which puts the book's practices in order, plus the appendix.
+
+255 pages, forty-six chapters, 276 numbered practices.`,
+  },
+  {
     slug: "mediumitas-nagykonyve",
     // The builder's own output, so rebuilding the book is all it takes for
     // the next publish to carry the change.
