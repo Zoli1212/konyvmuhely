@@ -170,7 +170,7 @@ export async function startCheckout(params: {
  * on the Customer is what Stripe shows on the payment page - a stale one
  * would quietly contradict the invoice.
  */
-async function ensureStripeCustomer(
+export async function ensureStripeCustomer(
   stripe: Stripe,
   params: {
     userId: string;

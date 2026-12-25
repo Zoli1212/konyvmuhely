@@ -67,6 +67,26 @@ enum BookCategory {
   OTHER
 }
 
+/// The two things one can subscribe to. Deliberately an enum rather than a
+/// free-form plan table: there are two, they are editorially distinct, and
+/// the storefront shows them side by side.
+enum PlanKind {
+  MEDITATION
+  PROGRAM
+}
+
+/// Mirrors Stripe's subscription statuses, narrowed to the ones that change
+/// what the shop does. ACTIVE and TRIALING grant access; everything else
+/// does not. PAST_DUE is kept separate from CANCELED so the member can be
+/// told to fix their card rather than being shown the sales page again.
+enum SubscriptionStatus {
+  ACTIVE
+  TRIALING
+  PAST_DUE
+  CANCELED
+  INCOMPLETE
+}
+
 enum StorageKind {
   BLOB
   LOCAL
@@ -104,13 +124,14 @@ model User {
   /// recreated for every checkout.
   stripeCustomerId String? @unique
 
-  accounts     Account[]
-  sessions     Session[]
+  accounts           Account[]
+  sessions           Session[]
   orders             Order[]
   entitlements       Entitlement[]
   downloads          DownloadLog[]
   passwordResets     PasswordResetToken[]
   emailVerifications EmailVerificationToken[]
+  subscriptions      Subscription[]
 }
 
 model Account {
@@ -194,7 +215,7 @@ model Book {
   /// rest do not.
   ageRestricted Boolean @default(false)
   /// Manual ordering on the storefront; lower comes first.
-  sortIndex Int     @default(0)
+  sortIndex     Int     @default(0)
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -349,9 +370,9 @@ model EmailVerificationToken {
 }
 
 model OrderItem {
-  id      String @id @default(cuid())
-  orderId String
-  bookId  String
+  id            String @id @default(cuid())
+  orderId       String
+  bookId        String
   /// Title and price captured at purchase time, so receipts stay accurate
   /// even if the book is later renamed or repriced.
   titleSnapshot String
@@ -392,4 +413,109 @@ model DownloadLog {
   bookFile BookFile @relation(fields: [bookFileId], references: [id], onDelete: Cascade)
 
   @@index([userId, createdAt])
+}
+
+/// A thing one can subscribe to: the meditations, or the programmes.
+///
+/// There is exactly one row per kind, created by the seed. It is a table
+/// rather than a constant because the price, the copy and the meeting link
+/// all change without a deployment.
+model Plan {
+  id   String   @id @default(cuid())
+  kind PlanKind @unique
+
+  nameHu        String
+  nameEn        String
+  descriptionHu String  @db.Text
+  descriptionEn String? @db.Text
+
+  /// Monthly price in fillér, shown in the shop. Stripe holds the authoritative
+  /// amount; this is what the storefront prints, and the two are compared on
+  /// publish so they cannot drift silently.
+  priceMinor Int
+  currency   String @default("huf")
+
+  /// The recurring price in Stripe. Without it the plan cannot be bought, so
+  /// the sales page hides a plan that has none.
+  stripePriceId String?
+
+  /// A standing meeting room, for the common case where every occasion uses
+  /// the same Zoom/Meet/Teams URL. An occasion may override it.
+  standingUrl String? @db.Text
+
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  subscriptions Subscription[]
+  occasions     Occasion[]
+}
+
+/// One live sitting: a date, and a link to join it.
+///
+/// The link is just a URL, so Zoom, Google Meet and Teams are all the same to
+/// this model. It is never shown to anyone without an active subscription,
+/// and never put in a page a search engine can reach.
+model Occasion {
+  id     String @id @default(cuid())
+  planId String
+
+  titleHu String
+  titleEn String?
+  /// What this sitting is about; optional, shown under the title.
+  notesHu String? @db.Text
+  notesEn String? @db.Text
+
+  startsAt    DateTime
+  /// Minutes. Used to work out whether a sitting is still joinable.
+  durationMin Int      @default(60)
+
+  /// Overrides the plan's standing room when this one sitting happens
+  /// somewhere else. Null means: use the plan's standing URL.
+  joinUrl String? @db.Text
+
+  /// When the announcement went out, and to how many. Null means it has not
+  /// been sent, which is what makes resending safe: the sender skips rows
+  /// that already carry a timestamp.
+  announcedAt DateTime?
+  announcedTo Int?
+
+  canceledAt DateTime?
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+
+  plan Plan @relation(fields: [planId], references: [id], onDelete: Cascade)
+
+  @@index([planId, startsAt])
+}
+
+/// Someone's standing access to one plan.
+///
+/// Stripe owns the truth; this is a local copy kept current by the webhook so
+/// that showing a page does not need a Stripe round trip.
+model Subscription {
+  id     String @id @default(cuid())
+  userId String
+  planId String
+
+  stripeSubscriptionId String             @unique
+  status               SubscriptionStatus
+
+  /// Paid up to here. Access is granted while the status is active even if
+  /// this is in the past, because Stripe retries before giving up.
+  currentPeriodEnd  DateTime?
+  /// Set when the member has cancelled but the period has not run out.
+  cancelAtPeriodEnd Boolean   @default(false)
+  canceledAt        DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  plan Plan @relation(fields: [planId], references: [id], onDelete: Cascade)
+
+  /// One subscription per person per plan. A second attempt updates the row
+  /// rather than creating a parallel membership.
+  @@unique([userId, planId])
+  @@index([status])
 }

@@ -37,12 +37,26 @@ export const routes = {
    */
   checkoutReturn: (locale: Locale) =>
     `/api/checkout/return?locale=${locale}&session_id={CHECKOUT_SESSION_ID}`,
+  /** The two memberships, side by side. Public. */
+  plans: (locale: Locale) => localePath(locale, "/plans"),
+  /** A member's own sittings and join links. Never public. */
+  sittings: (locale: Locale) => localePath(locale, "/sittings"),
+  subscribeReturn: (locale: Locale) =>
+    `/api/subscribe/return?locale=${locale}&session_id={CHECKOUT_SESSION_ID}`,
+  subscribeCancelled: (locale: Locale) =>
+    localePath(locale, "/plans?cancelled=1"),
   admin: (locale: Locale) => localePath(locale, "/admin"),
   adminBooks: (locale: Locale) => localePath(locale, "/admin/books"),
   adminNewBook: (locale: Locale) => localePath(locale, "/admin/books/new"),
   adminEditBook: (locale: Locale, id: string) =>
     localePath(locale, `/admin/books/${id}`),
   adminOrders: (locale: Locale) => localePath(locale, "/admin/orders"),
+  adminPlans: (locale: Locale) => localePath(locale, "/admin/plans"),
+  adminOccasions: (locale: Locale) => localePath(locale, "/admin/occasions"),
+  adminNewOccasion: (locale: Locale) =>
+    localePath(locale, "/admin/occasions/new"),
+  adminEditOccasion: (locale: Locale, id: string) =>
+    localePath(locale, `/admin/occasions/${id}`),
 };
 
 /** Download endpoint for one stored file. Locale-independent. */

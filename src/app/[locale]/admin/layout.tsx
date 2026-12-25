@@ -45,6 +45,10 @@ export default async function AdminLayout({
         <AdminTab href={routes.admin(locale)}>{t.admin.overview}</AdminTab>
         <AdminTab href={routes.adminBooks(locale)}>{t.admin.books}</AdminTab>
         <AdminTab href={routes.adminOrders(locale)}>{t.admin.orders}</AdminTab>
+        <AdminTab href={routes.adminPlans(locale)}>{t.admin.plans}</AdminTab>
+        <AdminTab href={routes.adminOccasions(locale)}>
+          {t.admin.occasions}
+        </AdminTab>
       </nav>
 
       <div className="mt-6 space-y-4">

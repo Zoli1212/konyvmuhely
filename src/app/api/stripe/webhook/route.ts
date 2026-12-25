@@ -8,7 +8,11 @@ import {
 } from "@/lib/checkout";
 import { env } from "@/lib/env";
 import { completePurchase } from "@/lib/post-purchase";
+import { sendWelcome } from "@/lib/occasion-mail";
+import { prisma } from "@/lib/prisma";
 import { getStripe } from "@/lib/stripe";
+import { syncSubscriptionFromStripe } from "@/lib/subscriptions";
+import type { Locale } from "@/i18n/config";
 
 /**
  * Stripe webhook. This is the authoritative fulfilment path: entitlements are
@@ -19,6 +23,50 @@ import { getStripe } from "@/lib/stripe";
  */
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
+
+/**
+ * A finished subscription checkout: record the membership, then welcome them.
+ *
+ * The subscription is fetched rather than taken from the session, because the
+ * session only carries its id - and the sync needs the status and the period
+ * end that only the subscription object has.
+ */
+async function completeSubscriptionCheckout(
+  session: Stripe.Checkout.Session,
+): Promise<void> {
+  const stripe = getStripe();
+  if (!stripe) return;
+
+  const subscriptionId =
+    typeof session.subscription === "string"
+      ? session.subscription
+      : session.subscription?.id;
+  if (!subscriptionId) return;
+
+  const subscription = await stripe.subscriptions.retrieve(subscriptionId);
+  const result = await syncSubscriptionFromStripe(subscription);
+  if (!result.synced) {
+    console.error("Subscription sync failed", subscriptionId, result.reason);
+    return;
+  }
+
+  // The welcome talks to the mail provider, so it goes after the response for
+  // the same reason the purchase receipt does.
+  after(async () => {
+    const row = await prisma.subscription.findUnique({
+      where: { stripeSubscriptionId: subscription.id },
+      include: { plan: true, user: { select: { email: true, locale: true } } },
+    });
+    if (!row) return;
+
+    const locale: Locale =
+      session.metadata?.locale === "en" || row.user.locale === "en"
+        ? "en"
+        : "hu";
+
+    await sendWelcome({ email: row.user.email, locale, plan: row.plan });
+  });
+}
 
 export async function POST(request: Request): Promise<Response> {
   const stripe = getStripe();
@@ -56,6 +104,14 @@ export async function POST(request: Request): Promise<Response> {
       // Card payments land here; delayed methods arrive as the async variant.
       case "checkout.session.completed":
       case "checkout.session.async_payment_succeeded": {
+        // One event type, two products. A subscription checkout carries no
+        // book ids, so sending it down the order path would silently do
+        // nothing and the new member would never be welcomed.
+        if (event.data.object.mode === "subscription") {
+          await completeSubscriptionCheckout(event.data.object);
+          break;
+        }
+
         const result = await fulfillCheckoutSession(event.data.object);
 
         // Stripe wants a prompt 2xx and retries on a slow one. Invoicing talks
@@ -86,6 +142,39 @@ export async function POST(request: Request): Promise<Response> {
         // withdraws access.
         if (paymentIntentId && charge.amount_refunded >= charge.amount) {
           await revokeRefundedOrder(paymentIntentId);
+        }
+        break;
+      }
+
+      // --- Memberships ---
+      //
+      // Stripe is the authority on whether someone is paid up; these events
+      // are the only thing that writes the local copy. Every one of them
+      // funnels into the same sync, so arriving out of order is harmless.
+      case "customer.subscription.created":
+      case "customer.subscription.updated":
+      case "customer.subscription.deleted": {
+        await syncSubscriptionFromStripe(event.data.object);
+        break;
+      }
+
+      // Renewals and failed renewals. Stripe also sends a subscription.updated
+      // for these, but not always first - syncing here keeps the paid-up date
+      // from lagging a whole billing period behind.
+      case "invoice.paid":
+      case "invoice.payment_failed": {
+        const invoice = event.data.object as Stripe.Invoice & {
+          subscription?: string | Stripe.Subscription | null;
+        };
+        const subscriptionId =
+          typeof invoice.subscription === "string"
+            ? invoice.subscription
+            : invoice.subscription?.id;
+
+        if (subscriptionId) {
+          const subscription =
+            await stripe.subscriptions.retrieve(subscriptionId);
+          await syncSubscriptionFromStripe(subscription);
         }
         break;
       }
