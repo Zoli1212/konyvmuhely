@@ -13,6 +13,9 @@ const nextConfig: NextConfig = {
   // out of the server bundle.
   serverExternalPackages: ["@prisma/adapter-pg", "pg"],
   experimental: {
+    // Set by the Next.js security upgrade (16.4.3 → 16.5.3); it records that
+    // this app takes security updates through the upgrade agent.
+    agentUpgrade: "security",
     serverActions: {
       // Book files never travel through a server action (see src/lib/storage.ts),
       // but the local-disk development driver posts covers to a route handler,
