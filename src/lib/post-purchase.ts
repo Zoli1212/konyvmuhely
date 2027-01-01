@@ -35,6 +35,20 @@ export async function completePurchase(orderId: string): Promise<void> {
   await sendPurchaseEmails(orderId).catch((error) => {
     console.error("purchase emails failed", orderId, error);
   });
+
+  // The confirmation carries the invoice PDF, but only if the invoice existed
+  // when it was built. It does not always: fulfilment runs from both the
+  // webhook and the return page, and when they overlap one can be waiting on
+  // Számlázz.hu while the other mails the downloads. The buyer then has their
+  // books and no invoice, and nothing retries — `confirmationEmailSentAt` is
+  // set, so the next run returns early.
+  //
+  // Delivering it here closes that gap. The call is a no-op in the ordinary
+  // case (the PDF was attached, so `sentToBuyerAt` is already set) and sends
+  // exactly one extra mail in the racing case.
+  await sendInvoiceIfBuyerHasNotGotIt(orderId).catch((error) => {
+    console.error("invoice follow-up failed", orderId, error);
+  });
 }
 
 async function sendPurchaseEmails(orderId: string): Promise<void> {
